@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.12 — 2026-11-29
+
+- Support exact DSH `0.2.2-rc.5` and `0.2.3-alpha.3` across all DSH peers and compatibility metadata while preserving previously verified releases.
+- 所有 DSH peer 与兼容性元数据支持确切的 `0.2.2-rc.5` 和 `0.2.3-alpha.3`，保留此前验证过的版本。
+
 ## 0.3.11 — 2026-11-21
 
 - Compare the target window before and after screenshot-assisted actions by default. A sampled visual change can end the wait early while the intended outcome remains unverified. Based on the proposal in #33 by @1e0cf.
