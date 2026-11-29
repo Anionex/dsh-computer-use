@@ -6,7 +6,7 @@ import Darwin
 import Foundation
 import ScreenCaptureKit
 
-private let helperVersion = "0.3.11"
+private let helperVersion = "0.3.12"
 private let visualSignatureSide = 32
 
 private struct HelperError: Error {
