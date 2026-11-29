@@ -335,27 +335,45 @@ async function startWeb(home: string) {
   })
   const port = (probe.address() as AddressInfo).port
   await new Promise<void>(resolve => probe.close(() => resolve()))
-  const invoked = externalCommand('dsh', ['web', '--host', '127.0.0.1', '--port', String(port)])
+  const origin = `http://127.0.0.1:${String(port)}`
+  const invoked = externalCommand('dsh', ['web', '--host', '127.0.0.1', '--port', String(port), '--no-open'])
   const child = spawn(invoked.command, invoked.args, {
     cwd: ROOT,
     env: { ...process.env, DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1', DEEPSEEK_API_KEY: 'mock-computer-key' },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
+  let stdout = ''
   let stderr = ''
   let lastResponse = 'no response'
+  let cookie: string | undefined
+  child.stdout.setEncoding('utf8').on('data', value => { stdout += value })
   child.stderr.setEncoding('utf8').on('data', value => { stderr += value })
+  const redactedStderr = () => stderr.replace(/(https?:\/\/127\.0\.0\.1:\d+\/[^?\s\u001b]*)\?[^\s\u001b]*/gu, '$1?[redacted]')
   const deadline = Date.now() + 30000
   try {
     while (Date.now() < deadline) {
       try {
-        const response = await fetch(`http://127.0.0.1:${String(port)}/_dsh/computer-use/settings`)
+        const response = await fetch(`${origin}/_dsh/computer-use/settings`, {
+          ...(cookie === undefined ? {} : { headers: { cookie } }),
+          signal: AbortSignal.timeout(5000),
+        })
         const contentType = response.headers.get('content-type') ?? ''
         lastResponse = `${String(response.status)} ${contentType || '(no content type)'}`
-        if (response.ok && contentType.startsWith('application/json')) return { child, response, stderr: () => stderr }
+        if (response.ok && contentType.startsWith('application/json')) return { child, response, stderr: redactedStderr }
+        // Newer Web profiles require an authenticated browser session even on
+        // loopback. Exercise the user-visible bootstrap instead of bypassing it.
+        if (response.status === 401 && cookie === undefined) {
+          const links = `${stdout}\n${stderr}`.match(/https?:\/\/127\.0\.0\.1:\d+\/[^\s\u001b]*/gu)
+          const loginUrl = links?.find(url => url.startsWith(`${origin}/`) && url.includes('?'))
+          if (loginUrl !== undefined) {
+            const login = await fetch(loginUrl, { redirect: 'manual', signal: AbortSignal.timeout(5000) })
+            cookie = login.headers.getSetCookie().map(value => value.split(';')[0]).join('; ') || undefined
+          }
+        }
       } catch {}
       await delay(200)
     }
-    throw new Error(`Web settings route did not start (${lastResponse}): ${stderr}`)
+    throw new Error(`Web settings route did not start (${lastResponse}): ${redactedStderr()}`)
   } catch (error) {
     child.kill('SIGKILL')
     throw error
