@@ -120,7 +120,7 @@ describe('published package layout', () => {
   })
 
   it('accepts exact verified DSH releases without admitting untested prereleases', () => {
-    const newReleases = ['0.2.2-rc.5', '0.2.3-alpha.3']
+    const newReleases = ['0.2.2-rc.5', '0.2.3-alpha.3', '0.3.0-rc.2']
     const unverified = [
       '0.2.1-rc.4', '0.2.1-rc.6', '0.2.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.4', '0.2.2',
       '0.2.3-alpha.2', '0.2.3-alpha.4', '0.2.3', '0.3.0',
