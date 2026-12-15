@@ -10,7 +10,7 @@ assert.ok(cli, 'Pass the exact installed DSH CLI path')
 const hostRequire = createRequire(await realpath(cli))
 const { evaluatePluginCompatibility } = await import(pathToFileURL(hostRequire.resolve('@deepseek-ai/dsh-app-boot')).href)
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
-const newReleases = ['0.2.2-rc.5', '0.2.3-alpha.3']
+const newReleases = ['0.2.2-rc.5', '0.2.3-alpha.3', '0.3.0-rc.2']
 const newReleaseSuffix = ` || ${newReleases.join(' || ')}`
 const previous = structuredClone(manifest)
 previous.dsh.compatibility.dsh = previous.dsh.compatibility.dsh.replace(newReleaseSuffix, '')

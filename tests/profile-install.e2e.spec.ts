@@ -452,7 +452,7 @@ describe.skipIf(!enabled)('clean Computer Use Profile installation', () => {
     ].join('\n'))
 
     const version = await run('dsh', ['--version'])
-    if (version.stdout.includes('0.2.')) {
+    if (version.stdout.includes('0.2.') || version.stdout.includes('0.3.')) {
       await writeFile(patch, [
         '\n- id: llm-pi-ai', '  config:', '    providers:', '      fixture:',
         '        api: openai-completions',
