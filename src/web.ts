@@ -148,7 +148,7 @@ export class ComputerUseWebBackend {
         revision: descriptor.revision,
         applies: 'live',
       },
-      provider: this.ctx.computerUse.status(),
+      provider: this.ctx.anionexComputerUse.status(),
     }
   }
 
@@ -180,9 +180,9 @@ export class ComputerUseWebBackend {
         resolveConfig(parsed.value)
         await this.ctx.settings.replace(COMPUTER_USE_SETTINGS_NAMESPACE, parsed.value as object, parsed.expectedRevision)
       } else if (parsed.action === 'health') {
-        await this.ctx.computerUse.health(AbortSignal.timeout(30000))
+        await this.ctx.anionexComputerUse.health(AbortSignal.timeout(30000))
       } else {
-        await this.ctx.computerUse.openPermissionSettings(parsed.kind, AbortSignal.timeout(10000))
+        await this.ctx.anionexComputerUse.openPermissionSettings(parsed.kind, AbortSignal.timeout(10000))
       }
       responseJson(res, 200, { ok: true, value: this.snapshot() })
     } catch (error) {

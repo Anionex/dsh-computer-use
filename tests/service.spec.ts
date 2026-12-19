@@ -85,6 +85,12 @@ afterEach(() => {
 })
 
 describe('Computer Use Service', () => {
+  it('leaves the host computerUse registry available for native providers', () => {
+    const { ctx } = serviceHarness()
+    expect(() => ctx.provide('computerUse' as never, { register: vi.fn() } as never)).not.toThrow()
+    expect(ctx.anionexComputerUse).toBeInstanceOf(ComputerUseService)
+  })
+
   it('initializes health, lists apps, observes, acts, returns fresh diff state, and rejects stale reuse', async () => {
     const workspace = await temporaryDirectory('dsh-computer-service-')
     try {

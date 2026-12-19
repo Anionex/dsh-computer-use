@@ -1,4 +1,4 @@
-/** macOS Accessibility/CoreGraphics/ScreenCaptureKit provider for `ctx.computerUse`. */
+/** macOS Accessibility/CoreGraphics/ScreenCaptureKit provider for `ctx.anionexComputerUse`. */
 import { Service, type Context } from '@deepseek-ai/cordis';
 import type { BackendActionRequest, BackendActionResult, BackendCursorActivation, BackendTrackedDragResult, BackendCursorAction, BackendHealth, BackendObservation, BackendObserveOptions, ComputerUseBackend, CursorVisibility } from '../backend.ts';
 import { type ComputerUseConfig, type ResolvedComputerUseConfig } from '../config.ts';

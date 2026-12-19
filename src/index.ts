@@ -19,7 +19,7 @@ export * from './types.ts'
 
 /** Register the portable Skill, bootstrap, Agent-scoped Tools, and optional Web diagnostics. */
 export function installComputerUseConsumer(ctx: Context): () => void {
-  const exposure = new ComputerUseExposure(ctx, () => createComputerUseTools(ctx.computerUse))
+  const exposure = new ComputerUseExposure(ctx, () => createComputerUseTools(ctx.anionexComputerUse))
   let activation: (() => void) | undefined
   let skill: (() => void) | undefined
   let legacySkill: (() => void) | undefined

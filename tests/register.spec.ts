@@ -16,7 +16,7 @@ describe('Cordis registration contracts', () => {
     const registeredSkills: string[] = []
     const disposed: string[] = []
     const ctx = {
-      computerUse: {},
+      anionexComputerUse: {},
       tools: {
         register(definition: { name: string }) {
           registeredTools.push(definition.name)
@@ -50,7 +50,7 @@ describe('Cordis registration contracts', () => {
   it('rolls back activation when Skill registration fails', () => {
     let activationDisposed = false
     const ctx = {
-      computerUse: {},
+      anionexComputerUse: {},
       tools: {
         register: () => () => { activationDisposed = true },
         guard: () => () => {},

@@ -65,7 +65,7 @@ function harness(options: {
       describe: () => [descriptor],
       replace,
     },
-    computerUse: { health, openPermissionSettings, status },
+    anionexComputerUse: { health, openPermissionSettings, status },
     logger: { warn: vi.fn() },
   }
   return {

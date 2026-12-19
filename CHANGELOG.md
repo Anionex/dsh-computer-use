@@ -2,6 +2,8 @@
 
 ## 0.3.14 — 2026-12-19
 
+- Use a plugin-specific Cordis service name so the built-in DSH computer control registry can start.
+- 使用独立的 Cordis 服务名，避免阻止 DSH 内置电脑控制服务启动。
 - Allow newer DSH releases, including prereleases, without waiting for a plugin update. Verified on DSH `0.3.0-rc.4`.
 - 允许安装到后续 DSH 版本（含预发布版），无需等待插件逐版更新。已验证 DSH `0.3.0-rc.4`。
 

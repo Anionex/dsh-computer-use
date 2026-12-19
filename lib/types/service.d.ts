@@ -6,7 +6,7 @@ import type { ResolvedComputerUseConfig } from './config.ts';
 import { type ComputerActionRequest, type ComputerActionResult, type ComputerAppSummary, type ComputerConfirmRequest, type ComputerConfirmation, type ComputerObservation, type ComputerObserveRequest, type ComputerUseContext, type ComputerUseStatus } from './types.ts';
 declare module '@deepseek-ai/cordis' {
     interface Context {
-        computerUse: ComputerUseService;
+        anionexComputerUse: ComputerUseService;
     }
 }
 /** Complete Service Definition plus provider-independent implementation. */
@@ -22,7 +22,7 @@ export declare class ComputerUseService extends Service {
     private healthState;
     /** Persist backend health facts while allowing a disabled provider to stay ready=false with a visible reason. */
     private applyHealth;
-    /** Register `ctx.computerUse` using one validated backend and configuration generation. */
+    /** Register `ctx.anionexComputerUse` using one validated backend and configuration generation. */
     constructor(ctx: Context, backend: ComputerUseBackend, config: ResolvedComputerUseConfig);
     /** Verify the active backend before consumers become injectable. */
     protected initialize(): Promise<void>;
