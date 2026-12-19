@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "helperVersion": "0.3.13",
-  "sourceSha256": "319ef9746485ec0b04514b4440e8d1d4de22da10bcc2b8780bddde0346cb4304",
+  "helperVersion": "0.3.14",
+  "sourceSha256": "e87b3bb00a88dbbf79d97e5993cec4f3a168872c8b7b27abceea79c2e85626bc",
   "binary": {
     "path": "bin/dsh-computer-use-helper",
-    "sha256": "e80951b4417385cf32441ca2f05a92c5374d9abf5a054ebecbbb1fb2757e4c51",
+    "sha256": "26c819c313c774c611d7f16700bec34f0ddeb042fc9d2fc86e87d7eb8ee3dd5f",
     "architectures": [
       "arm64",
       "x86_64"
