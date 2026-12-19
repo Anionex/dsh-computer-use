@@ -1,4 +1,4 @@
-/** macOS Accessibility/CoreGraphics/ScreenCaptureKit provider for `ctx.computerUse`. */
+/** macOS Accessibility/CoreGraphics/ScreenCaptureKit provider for `ctx.anionexComputerUse`. */
 
 import { setTimeout as delay } from 'node:timers/promises'
 import { Service, type Context } from '@deepseek-ai/cordis'

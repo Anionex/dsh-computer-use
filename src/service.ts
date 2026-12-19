@@ -38,7 +38,7 @@ const VISUAL_SAMPLE_TIMEOUT_MS = 1_000
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
-    computerUse: ComputerUseService
+    anionexComputerUse: ComputerUseService
   }
 }
 
@@ -334,9 +334,9 @@ export class ComputerUseService extends Service {
     }
   }
 
-  /** Register `ctx.computerUse` using one validated backend and configuration generation. */
+  /** Register `ctx.anionexComputerUse` using one validated backend and configuration generation. */
   constructor(ctx: Context, backend: ComputerUseBackend, config: ResolvedComputerUseConfig) {
-    super(ctx, 'computerUse')
+    super(ctx, 'anionexComputerUse')
     this.backend = backend
     this.config = config
     this.leases = new ComputerLeaseManager(ctx, () => this.config)
